@@ -1,0 +1,52 @@
+{
+  "name": "dsh-plugin-snake",
+  "version": "0.1.0",
+  "description": "A Snake game panel for the DeepSeek Harness web UI",
+  "license": "MIT",
+  "author": "guohongbo@outlook.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ghbhiee/dsh-plugin-snake.git"
+  },
+  "homepage": "https://github.com/ghbhiee/dsh-plugin-snake#readme",
+  "bugs": {
+    "url": "https://github.com/ghbhiee/dsh-plugin-snake/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "snake"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  }
+}
